@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>게임 시안</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <span>체력 <b id="hud-hp"></b></span>
+      <span>남은 시간 <b id="hud-time"></b></span>
+      <span>처치 <b id="hud-kills"></b></span>
+    </div>
+
+    <div id="start-screen" class="screen">
+      <h1>게임 시안</h1>
+      <p>WASD·방향키: 이동 / Space: 대시 (대시로 적에 부딪히면 처치)<br />H: 디버그 패널 켜고 끄기</p>
+      <button id="start-button">시작</button>
+    </div>
+
+    <div id="result-screen" class="screen hidden">
+      <h1 id="result-title"></h1>
+      <button id="restart-button">다시 시작</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
