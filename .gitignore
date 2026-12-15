@@ -1,0 +1,26 @@
+# 의존성, 빌드
+node_modules/
+dist/
+dist-ssr/
+
+# 포터블 Node (PC에 Node가 없을 때 받은 것)
+.tools/
+
+# 테스트 결과 (npm run check)
+test-results/
+playwright-report/
+blob-report/
+
+# 로그
+*.log
+
+# 개인 설정
+*.local
+.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

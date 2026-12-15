@@ -1,0 +1,40 @@
+/* 게임 화면 UI. 크기와 시간은 Hud.js가 CONFIG에서 읽어 넣는다 */
+.hud { position: fixed; inset: 0; pointer-events: none; font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; color: #e8f4ff; user-select: none; }
+.hud-hidden { display: none !important; }
+
+.crosshair { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); }
+.crosshair span { position: absolute; background: rgba(220, 245, 255, 0.85); box-shadow: 0 0 2px #000; }
+.crosshair span:nth-child(1) { left: 50%; top: 0; width: 2px; height: 35%; transform: translateX(-50%); }
+.crosshair span:nth-child(2) { left: 50%; bottom: 0; width: 2px; height: 35%; transform: translateX(-50%); }
+.crosshair span:nth-child(3) { top: 50%; left: 0; height: 2px; width: 35%; transform: translateY(-50%); }
+.crosshair span:nth-child(4) { top: 50%; right: 0; height: 2px; width: 35%; transform: translateY(-50%); }
+
+.hitmarker { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%) rotate(45deg); opacity: 0; }
+.hitmarker span { position: absolute; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,0.8); }
+.hitmarker span:nth-child(1) { left: 50%; top: 0; width: 2px; height: 35%; transform: translateX(-50%); }
+.hitmarker span:nth-child(2) { left: 50%; bottom: 0; width: 2px; height: 35%; transform: translateX(-50%); }
+.hitmarker span:nth-child(3) { top: 50%; left: 0; height: 2px; width: 35%; transform: translateY(-50%); }
+.hitmarker span:nth-child(4) { top: 50%; right: 0; height: 2px; width: 35%; transform: translateY(-50%); }
+.hitmarker.kill span { background: #ff4a3a; }
+
+.health { position: absolute; left: 32px; bottom: 32px; width: 280px; }
+.health-label { font-size: 13px; letter-spacing: 2px; opacity: 0.8; margin-bottom: 6px; }
+.health-bar { height: 14px; background: rgba(10, 20, 30, 0.7); border: 1px solid rgba(140, 220, 255, 0.5); }
+.health-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #2fd0ff, #8af0ff); transition: width 0.15s; }
+.health.low .health-fill { background: linear-gradient(90deg, #ff3a2a, #ff8a5a); }
+.health-text { position: absolute; right: 0; top: -2px; font-size: 22px; font-weight: 700; }
+.health.flash .health-bar { border-color: #ff4a3a; box-shadow: 0 0 12px #ff3a2a; }
+
+.enemies { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); font-size: 18px; letter-spacing: 3px; text-shadow: 0 0 8px rgba(0, 200, 255, 0.6); }
+
+.hurt { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, rgba(255,0,0,0) 45%, rgba(200,0,0,0.75) 100%); }
+
+.damage-number { position: absolute; font-size: 22px; font-weight: 800; color: #ffd75a; text-shadow: 0 0 4px #000, 0 0 10px rgba(255,120,0,0.8); transform: translate(-50%, -50%); }
+.damage-number.kill { color: #ff4a3a; font-size: 28px; }
+
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(2, 4, 8, 0.78); pointer-events: auto; text-align: center; }
+.overlay h1 { margin: 0; font-size: 52px; letter-spacing: 8px; text-shadow: 0 0 20px rgba(0, 200, 255, 0.7); }
+.overlay h1.lost { color: #ff5a4a; text-shadow: 0 0 20px rgba(255, 40, 20, 0.7); }
+.overlay p { margin: 0; font-size: 16px; line-height: 1.8; opacity: 0.85; }
+.overlay button { pointer-events: auto; font: inherit; font-size: 20px; letter-spacing: 4px; padding: 12px 42px; color: #e8f4ff; background: rgba(20, 60, 80, 0.8); border: 1px solid #5fd8ff; cursor: pointer; }
+.overlay button:hover { background: rgba(40, 110, 140, 0.9); }
